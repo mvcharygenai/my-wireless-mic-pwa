@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="A private, on-device live microphone for your Bluetooth speaker.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/mic-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/mic-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <title>My Wireless Mic</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">♫</div>
+      <div><p class="eyebrow">PERSONAL AUDIO</p><h1>Wireless Mic</h1></div>
+      <span class="privacy" title="Audio stays on this device">PRIVATE</span>
+    </header>
+
+    <section class="status-card" aria-live="polite">
+      <div class="status-line"><span id="statusDot" class="dot"></span><span id="statusText">Ready to connect</span></div>
+      <p id="routeText">Connect your MIVI soundbar in iPhone Bluetooth settings.</p>
+    </section>
+
+    <section class="mic-panel">
+      <div class="visualizer" aria-label="Microphone input level">
+        <canvas id="meter" width="640" height="150"></canvas>
+      </div>
+      <button id="micButton" class="mic-button" type="button" aria-pressed="false">
+        <span class="mic-icon" aria-hidden="true">🎙</span>
+        <span id="micButtonText">START MIC</span>
+      </button>
+      <p class="hint" id="micHint">Tap to allow microphone access and start live audio.</p>
+    </section>
+
+    <section class="controls">
+      <div class="control-heading"><label for="volume">Speaker volume</label><output id="volumeValue">70%</output></div>
+      <input id="volume" type="range" min="0" max="100" value="70">
+      <div class="range-labels"><span>Quiet</span><span>Loud</span></div>
+
+      <div class="settings">
+        <label class="setting">
+          <span><strong>Echo cancellation</strong><small>Request browser echo processing</small></span>
+          <input id="echo" type="checkbox" checked>
+        </label>
+        <label class="setting">
+          <span><strong>Noise reduction</strong><small>Reduce steady background noise</small></span>
+          <input id="noise" type="checkbox" checked>
+        </label>
+        <label class="setting">
+          <span><strong>Automatic gain</strong><small>Let iPhone adjust microphone level</small></span>
+          <input id="autoGain" type="checkbox" checked>
+        </label>
+      </div>
+    </section>
+
+    <section class="tips">
+      <h2>For the best sound</h2>
+      <ul>
+        <li>Pair the MIVI soundbar in <b>Settings → Bluetooth</b> first.</li>
+        <li>Keep the iPhone away from the soundbar to reduce feedback.</li>
+        <li>Start with a low volume, then raise it gradually.</li>
+        <li>Bluetooth may cause a small delay; zero latency cannot be guaranteed.</li>
+      </ul>
+    </section>
+    <footer>Audio is processed locally. Nothing is recorded or uploaded.</footer>
+  </main>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

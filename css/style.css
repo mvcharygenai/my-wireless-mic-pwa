@@ -1,0 +1,18 @@
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#10131b;--panel:#1a2030;--muted:#a3adc0;--accent:#70e1c1;--text:#f5f7fb}
+body{margin:0;background:radial-gradient(ellipse at top,#202a3d 0,#10131b 55%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.app{width:min(100% - 32px,520px);margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;gap:13px;margin-bottom:22px}.brand-mark{width:48px;height:48px;border-radius:16px;background:#263b48;color:var(--accent);display:grid;place-items:center;font-size:27px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);margin:0 0 3px}.topbar h1{font-size:22px;margin:0}.privacy{margin-left:auto;border:1px solid #365b55;color:var(--accent);border-radius:20px;padding:6px 9px;font-size:10px;letter-spacing:1px}
+.status-card,.controls,.tips{background:rgba(26,32,48,.92);border:1px solid #30394c;border-radius:20px;padding:17px;margin-bottom:16px}
+.status-line{display:flex;align-items:center;gap:9px;font-weight:650}.dot{width:9px;height:9px;border-radius:50%;background:#e8bd68;box-shadow:0 0 12px #e8bd6870}.dot.live{background:var(--accent);box-shadow:0 0 14px #70e1c180}.dot.error{background:#ff7272}
+.status-card p,.hint{font-size:13px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.mic-panel{padding:18px 12px 25px;text-align:center}.visualizer{height:90px;margin:0 auto 16px;max-width:100%}.visualizer canvas{width:100%;height:100%}
+.mic-button{width:174px;height:174px;border:8px solid #2c4650;border-radius:50%;background:linear-gradient(145deg,#287b70,#174d50);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;margin:auto;box-shadow:0 15px 45px #0007,inset 0 2px 8px #ffffff25;font-weight:800;letter-spacing:1.5px;cursor:pointer;touch-action:manipulation}
+.mic-button:active{transform:scale(.98)}.mic-button.active{background:linear-gradient(145deg,#bd5260,#762d42);border-color:#623b4a}.mic-icon{font-size:44px}.hint{max-width:290px;margin:16px auto 0}
+.control-heading{display:flex;justify-content:space-between;font-weight:650;font-size:14px}output{color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:19px 0 5px;accent-color:var(--accent)}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.settings{margin-top:20px;border-top:1px solid #30394c}.setting{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #30394c;gap:12px}.setting:last-child{border:0;padding-bottom:0}.setting strong,.setting small{display:block}.setting strong{font-size:13px}.setting small{font-size:11px;color:var(--muted);margin-top:4px}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--accent);flex:none}
+.tips h2{font-size:15px;margin:0 0 10px}.tips ul{margin:0;padding-left:19px;color:var(--muted);font-size:12px;line-height:1.8}footer{text-align:center;color:#778196;font-size:11px;padding:6px 10px}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.dot{transition:background .2s}.mic-button{transition:transform .12s,background .2s}}
